@@ -68,7 +68,7 @@ const PROJECTS = [
       "PyTorch",
       "BiomedBERT",
       "ChromaDB",
-      "MedCPT-Query-Encoder",
+      "MedCPT-Article-Encoder",
       "MedCPT-Query-Encoder",
       "GROQ API",
     ],
@@ -142,6 +142,8 @@ function Menu({ open, onClose }) {
 export default function App() {
   const [menu, setMenu] = useState(false);
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     document.body.style.overflow = menu ? "hidden" : "auto";
@@ -151,9 +153,45 @@ export default function App() {
     };
   }, [menu]);
 
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault();
-    setSent(true);
+
+    setSending(true);
+    setSent(false);
+    setError("");
+
+    const form = e.target;
+
+    const formData = new FormData(form);
+
+    const data = {
+      name: formData.get("name"),
+      email: formData.get("email"),
+      message: formData.get("message"),
+    };
+
+    try {
+      const response = await fetch("http://localhost:3000/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || "Failed to send message.");
+      }
+
+      setSent(true);
+      form.reset();
+    } catch (err) {
+      setError(err.message || "Something went wrong. Please try again.");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -348,9 +386,11 @@ export default function App() {
               placeholder="Your message"
             />
           </label>
-          <button type="submit">
-            {sent ? "Opening your mail app…" : "Send message"}
+          <button type="submit" disabled={sending}>
+            {sending ? "Sending..." : sent ? "Message sent!" : "Send message"}
           </button>
+          {sent && <p>Thank you! Your message has been sent successfully.</p>}
+          {error && <p className="error">{error}</p>}
         </form>
         <div className="contact-copy">
           <h2>Let's create together</h2>
