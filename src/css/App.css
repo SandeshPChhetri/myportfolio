@@ -266,7 +266,7 @@ section {
 }
 .about-photo img {
   height: 100%;
-  weight: 100%;
+  width: 100%;
 }
 
 #lead-container {
@@ -630,6 +630,14 @@ footer small {
   .hero-card {
     display: none;
   }
+  #edu-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+  }
+  .lead {
+    max-width: 400px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -637,5 +645,37 @@ footer small {
   }
   .menu {
     transition: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    min-height: 100svh;
+    padding: 100px 20px 30px;
+  }
+
+  .hero-photo {
+    height: 65%;
+    max-width: 100%;
+    left: 50%;
+  }
+
+  .hero-tag {
+    left: 20px;
+    right: 20px;
+    font-size: 15px;
+  }
+
+  h1.blurr-name {
+    top: 18%;
+    left: 50%;
+    width: 100%;
+    text-align: center;
+    font-size: 14vw;
+  }
+
+  .hero-talk {
+    right: 20px;
+    bottom: 20px;
   }
 }
