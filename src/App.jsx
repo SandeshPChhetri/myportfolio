@@ -18,7 +18,7 @@ const ME = {
   },
   intro: [
     "I'm Sandesh Pandit Chhetri, a Computer Engineering student and aspiring Software Engineer from Nepal.",
-    "I'm passionate about building web applications, exploring modern technologies, and understanding how systems work behind the scenes. I have experience working with the MERN stack (MongoDB, Express.js, React.js, and Node.js) and a growing interest in Computer Networking, Cloud Computing, and DevOps.",
+    "I'm passionate about building web applications, exploring modern technologies, and understanding how systems work behind the scenes. I have experience working with the MERN stack (MongoDB, Express.js, React.js, and Node.js), Django and a growing interest in Computer Networking, Cloud Computing, and DevOps.",
     "Beyond writing code, I enjoy learning about infrastructure, exploring new tools, solving technical problems, and turning ideas into practical solutions.",
     "I'm continuously working to expand my skills, build meaningful projects, and grow into an engineer who can contribute to both software development and modern technology infrastructure.",
   ],
@@ -51,6 +51,22 @@ const PROJECTS = [
       "POSTGRESQL",
     ],
     link: "https://github.com/orgs/FoodDeliveryProject/repositories",
+  },
+  {
+    title: "Personal Portfolio Website",
+    tag: "Web and DevOps",
+    text: "A responsive full-stack personal portfolio built with React and Node.js to showcase my projects and technical skills. It features a REST API-powered contact form with Resend email integration, with the frontend deployed on Vercel and backend hosted on Render.",
+    stack: [
+      "React",
+      "JavaScript",
+      "Node.js",
+      "Express.js",
+      "Resend API",
+      "REST API",
+      "Vercel",
+      "Render",
+    ],
+    link: "https://github.com/SandeshPChhetri/myportfolio",
   },
   {
     title: "StudyBud : Study and Community Web App",
