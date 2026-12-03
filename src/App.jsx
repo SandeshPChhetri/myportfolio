@@ -199,7 +199,7 @@ export default function App() {
     <>
       <header className="topbar">
         <a href="#home" className="logo">
-          {ME.short}®
+          {ME.short}
         </a>
         {/* <nav className="topnav">
           {NAV.map((n) => <a key={n} href={`#${n.toLowerCase()}`}>{n}</a>)}
