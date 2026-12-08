@@ -231,7 +231,7 @@ export default function App() {
       <Menu open={menu} onClose={() => setMenu(false)} />
 
       {/* hero */}
-      <section id="home" className="hero">
+      {/* <section id="home" className="hero">
         <p className="hero-tag">{ME.tagline}</p>
         <a className="hero-talk" href="#contact">
           <span>
@@ -248,7 +248,7 @@ export default function App() {
           onError={(e) => (e.currentTarget.style.display = "none")}
         />
         <h1 className="blurr-name">{ME.name}</h1>
-      </section>
+      </section> */}
 
       {/* ABOUT */}
       <section id="about" className="light about">
@@ -446,7 +446,7 @@ export default function App() {
             <span>Email: </span> chhetrisameer987@gmail.com
           </p>
         </div>
-        <div className="foot-name">{ME.short}</div>
+        {/* <div className="foot-name">{ME.short}</div> */}
         <small>
           © {new Date().getFullYear()} {ME.name}
         </small>
